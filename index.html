@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Dripstore</title>
+<style>
+:root{
+  --bg:#0b0b0b; --card:#0f0f0f; --muted:#bfbfbf; --accent:#ffd400; --white:#ffffff;
+  --gap:16px; --maxw:1100px;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#050505,var(--bg));color:var(--white);-webkit-font-smoothing:antialiased}
+.header{background:linear-gradient(90deg,#0b0b0b,#141414);border-bottom:1px solid rgba(255,255,255,0.04);position:sticky;top:0;z-index:100}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{font-family: Georgia, 'Times New Roman', serif;font-size:26px;color:var(--accent);font-weight:700;letter-spacing:1px}
+.searchbar{flex:1;display:flex;align-items:center;background:#111;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.04)}
+.searchbar input{flex:1;padding:10px;border:none;background:transparent;color:var(--white);font-size:14px;outline:none}
+.searchbar button{background:var(--accent);border:none;padding:8px 12px;border-radius:6px;font-weight:700;cursor:pointer}
+.navcats{display:flex;gap:8px;margin-left:12px}
+.btncat{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+.btncat.active{background:var(--accent);color:#000;border-color:var(--accent)}
+
+.hero{max-width:var(--maxw);margin:22px auto;padding:20px 16px}
+.hero .banner{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:28px;border-radius:10px;display:flex;gap:18px;align-items:center}
+.banner .left{flex:1}
+.banner h1{margin:0;font-family: Georgia, 'Times New Roman', serif;font-size:34px;color:var(--white)}
+.banner p{color:var(--muted);margin-top:8px}
+.banner .cta{margin-top:12px}
+.banner .cta a{background:var(--accent);padding:10px 14px;border-radius:8px;color:#000;font-weight:800;text-decoration:none}
+
+.section{max-width:var(--maxw);margin:18px auto;padding:0 16px}
+.section h2{font-family: Georgia, 'Times New Roman', serif;color:var(--white);margin:0 0 12px 0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,0.03);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:200px;object-fit:cover;display:block}
+.card .info{padding:12px;flex:1;display:flex;flex-direction:column}
+.card h3{margin:0;color:var(--white);font-size:16px}
+.card p{margin:6px 0 0 0;color:var(--muted);font-size:14px;flex:1}
+.card .price{margin-top:10px;font-weight:800;color:var(--accent)}
+.card .actions{display:flex;gap:8px;margin-top:12px}
+.buy{flex:1;background:var(--accent);border:none;color:#000;padding:10px;border-radius:8px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
+.view{flex:1;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px;border-radius:8px;cursor:pointer;text-decoration:none;text-align:center}
+
+.footer{margin-top:30px;padding:20px 16px;background:#070707;text-align:center;color:var(--muted)}
+.footer a{color:var(--accent);text-decoration:none;font-weight:700}
+
+@media(max-width:700px){
+  .banner{flex-direction:column}
+  .card img{height:160px}
+  .wrap{flex-direction:column;align-items:stretch}
+  .navcats{justify-content:center;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <div class="logo">The Dripstore</div>
+    <div class="searchbar" role="search">
+      <input id="searchInput" placeholder="Search tees, hoodies, shoes or accessories..." />
+      <button id="searchBtn">Search</button>
+    </div>
+    <div class="navcats" id="cats">
+      <button class="btncat active" data-cat="all">All</button>
+      <button class="btncat" data-cat="tees">Tees</button>
+      <button class="btncat" data-cat="hoodies">Hoodies</button>
+      <button class="btncat" data-cat="shoes">Shoes</button>
+      <button class="btncat" data-cat="accessories">Accessories</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="banner">
+    <div class="left">
+      <h1>Street style made simple</h1>
+      <p>Curated drops, bold designs — no stock, no hassle. Click a product and go to Printify to order.</p>
+      <div class="cta"><a href="#products">Shop the Drop</a></div>
+    </div>
+    <div class="right" style="width:360px">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop&dpr=1" alt="drip" style="width:100%;border-radius:8px;border:1px solid rgba(255,255,255,0.03)">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+  </div>
+</section>
+
+<section id="products" class="section">
+  <h2>Products</h2>
+  <h3>T-shirts</h3>
+  <div class="grid" id="productGrid">
+
+    <!-- Product card template: modify link in data-buy -->
+    <div class="card" data-cat="tees">
+      <img src="https://rukminim2.flixcart.com/image/770/924/xif0q/t-shirt/g/u/6/m-82091475-try-this-original-imahd2hterrzs6fk.jpeg?q=60&crop=false 1600px" alt="Tee">
+      <div class="info">
+        <h3>Bold Logo Tee</h3>
+        <p class="desc">100% cotton tee with bold front logo — comfortable everyday wear.</p>
+        <div class="price">₹150</div>
+        <div class="actions">
+          <a class="buy" href="https://www.flipkart.com/try-self-design-men-zip-neck-white-black-t-shirt/p/itme46a1c4fb557a?pid=TSHHDYEYS9HJEZ7B&lid=LSTTSHHDYEYS9HJEZ7BAFWHGS&marketplace=FLIPKART&hl_lid=&q=tshirts+men&store=clo%2Fash%2Fank%2Fedy&spotlightTagId=default_BestsellerId_clo%2Fash%2Fank%2Fedy&pageUID=1758110542414" target="_blank" rel="noopener">Buy Now</a>
+          <a class="view" href="#" onclick="viewDetails(event)">View</a>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+
+    <div class="card" data-cat="tees">
+      <img src="https://rukminim1.flixcart.com/image/770/1156/xif0q/t-shirt/l/v/z/l-fmt223-boston-grey-force-original-imah8cwhxqbrurcw.jpeg?q=60&crop=false" alt="Tee2" width= 500 height=6000>
+      <div class="info">
+        <h3>Classic Pocket Tee</h3>
+        
+        <div class="price">₹150*</div>
+        <div class="actions">
+          <a class="buy" href="https://www.flipkart.com/force-printed-men-round-neck-grey-t-shirt/p/itm59cabef1b420c?pid=TSHH2G7WSAXQKMDW&lid=LSTTSHH2G7WSAXQKMDWZLIS4I&marketplace=FLIPKART&hl_lid=&q=t+shirt+for+men&store=clo%2Fash%2Fank%2Fedy&pageUID=1758128448657" target="_blank" rel="noopener">Buy Now</a>
+          
+        </div>
+      </div>
+    </div>
+<div class="card" data-cat="tees">
+      <img src="https://images.bewakoof.com/t540/men-s-grey-wakanda-forever-graphic-printed-oversized-t-shirt-637171-1739771276-1.jpg" alt="Tee2" width= 500 height=6000>
+      <div class="info">
+        <h3>Classic Pocket Tee</h3>
+        
+        <div class="price">₹200</div>
+        <div class="actions">
+          <a class="buy" href="https://www.bewakoof.com/p/mens-grey-wakanda-forever-graphic-printed-oversized-t-shirt" target="_blank" rel="noopener">View</a>
+          
+        </div>
+        </div>
+        </div>
+        
+        
+        
+        
+        
+        
+        <div class="card" data-cat="tees">
+      <img src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1742467430_5581901.jpg?w=300&dpr=2.8" alt="Tee2" width= 500 height=6000>
+      <div class="info">
+        <h3>Classic Pocket Tee</h3>
+        
+        <div class="price">₹500</div>
+        <div class="actions">
+          <a class="buy" href="https://www.thesouledstore.com/product/tss-originals-trident-oversized-tshirt?nsbp=true&srsltid=AfmBOoosojPbd5OfBozz_T43p-dpsCMtJknrmXJzbMWxT9DLGtVu0pM7120" target="_blank" rel="noopener">View</a>
+          
+        </div>
+        </div>
+        </div>
+        
+        
+        
+      
+        
+        
+      <h2>Hoddies</h2> 
+    <div class="card" data-cat="hoodies">
+      <img src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1736662837_8365054.jpg?w=300&dpr=2.8" alt="Hoodie">
+      <div class="info">
+        <h3>Deadpool drip</h3>
+        <p class="desc">Oversized hoodie with soft fleece interior — perfect for chilly rides.</p>
+        <div class="price">₹1000</div>
+        <div class="actions">
+          <a class="buy" href="https://www.thesouledstore.com/product/deadpool-wade-wilson-mens-hoodies?gte=1" target="_blank" rel="noopener">View</a>
+    
+          
+          
+          
+          
+        </div>
+      </div>
+    </div>
+
+
+
+<div class="card" data-cat="hoodies">
+      <img src="https://strongsoul.in/cdn/shop/files/bmw_performance_black_hoodie-transformed.png?v=1721485700&width=1080" alt="Hoodie">
+      <div class="info">
+        <h3>Deadpool drip</h3>
+        <p class="desc">Oversized hoodie with soft fleece interior — perfect for chilly rides.</p>
+        <div class="price">₹1000</div>
+        <div class="actions">
+          <a class="buy" href="https://strongsoul.in/products/m8-competition-white-oversized-hoodie-400-gsm?variant=40822738190469&country=IN&currency=INR&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&gad_source=1&gad_campaignid=22745636041&gbraid=0AAAAACPpwmQHS5h0d3_XL_2rDwQEqT0tE&gclid=Cj0KCQjw267GBhCSARIsAOjVJ4FgmRvgAsvo-3BDtrrneyNoyUd8r0xm5DeH4MnLp7xtMkiw3Rbb5mQaAlhcEALw_wcB" target="_blank" rel="noopener">View</a>
+</div>
+</div>
+</div>
+
+
+<div class="card" data-cat="hoodies">
+      <img src="https://m.media-amazon.com/images/I/51pP-+IgBbL._UY1100_FMwebp_.jpg" alt="Hoodie">
+      <div class="info">
+        <h3>Womens special hoddie</h3>
+        <p class="desc">Oversized hoodie with soft fleece interior — perfect for chilly rides.</p>
+        <div class="price">₹1000</div>
+        <div class="actions">
+          <a class="buy" href="https://www.amazon.in/PDKFASHIONS-Couple-Sleeves-Relaxed-Sweater/dp/B0DDPRNT22/ref=asc_df_B0DDPRNT22?mcid=c0851adccdf637d3b21dd230514e72c7&tag=googleshopmob-21&linkCode=df0&hvadid=715982461672&hvpos=&hvnetw=g&hvrand=10902346264356558603&hvpone=&hvptwo=&hvqmt=&hvdev=m&hvdvcmdl=&hvlocint=&hvlocphy=9302378&hvtargid=pla-2369021295276&psc=1&gad_source=1" target="_blank" rel="noopener">View</a>
+          </div>
+          </div>
+          </div>
+          
+          <div class="card" data-cat="hoodies">
+      <img src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1734175823_4852619.jpg?w=300&dpr=2.8" alt="Hoodie">
+      <div class="info">
+        <h3>Deadpool drip</h3>
+        <p class="desc">Oversized hoodie with soft fleece interior — perfect for chilly rides.</p>
+        <div class="price">₹1000</div>
+        <div class="actions">
+          <a class="buy" href="https://www.thesouledstore.com/product/tss-originals-brown-wood-mens-oversized-hoodie?nsbp=true&srsltid=AfmBOooxPxfm4hIQKOv1OJXUFU0Wo-LDYVntxXw5Un64sL0DW0iWjuOwfoE" target="_blank" rel="noopener">View</a>
+
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+<h2>Shoes n Sneakers</h2>
+<div class="card" data-cat="sneakers">
+      <img src="https://rukminim2.flixcart.com/image/784/784/xif0q/shoe/h/o/o/8-405-8-crown-grey-original-imahdzyxgcvrewks.jpeg?q=90" alt="Hoodie">
+      <div class="info">
+        <h3>Flat soul sneakers</h3>
+        <p class="desc"></p>
+        <div class="price">₹999</div>
+        <div class="actions">
+          <a class="buy" href="https://www.flipkart.com/crown-high-top-casual-long-partywear-shoes-ankle-boot-sneakers-men-boy/p/itm0b2e65ab37c5b?pid=SHOHD6EGDPKVZZW9&lid=LSTSHOHD6EGDPKVZZW95ETDWB&marketplace=FLIPKART&cmpid=content_shoe_23013654687_g_8965229628_gmc_pla&tgi=sem,1,G,11214002,g,search,,774151532861,,,,m,,mobile,,,,,&entryMethod=23013654687&&cmpid=content_23013654687_gmc_pla&gad_source=1&gad_campaignid=23013654687&gbraid=0AAAAADxRY5-azlf8pDkD9xRN6SGRidHLv&gclid=Cj0KCQjw_rPGBhCbARIsABjq9ce6Qcdvr8cz1nSgKZtstwjGRJamnZq5DnQ9yxPaO5slBr2rDi7R8hYaAnGQEALw_wcB" target="_blank" rel="noopener">View</a>
+          </d>
+          </d>
+          </d>
+          
+          
+          
+          
+          <div class="card" data-cat="sneakers">
+      <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQOMekRTBLVj_f_5KWPCUvGVY16mHQxc_G4amt0gMlESOxKm4pRol64xSfli2hYGtweBkE4_rkZR2M_amKz1HZ9UsQZ1jA5psQ_mPAkuqeKuHYsnNHWDhRf&usqp=CAc" alt="Hoodie">
+      <div class="info">
+        <h3>Flat soul sneakers</h3>
+        <p class="desc"></p>
+        <div class="price">₹999</div>
+        <div class="actions">
+          <a class="buy" href="https://www.flipkart.com/crown-high-top-casual-long-partywear-shoes-ankle-boot-sneakers-men-boy/p/itm0b2e65ab37c5b?pid=SHOHD6EGDPKVZZW9&lid=LSTSHOHD6EGDPKVZZW95ETDWB&marketplace=FLIPKART&cmpid=content_shoe_23013654687_g_8965229628_gmc_pla&tgi=sem,1,G,11214002,g,search,,774151532861,,,,m,,mobile,,,,,&entryMethod=23013654687&&cmpid=content_23013654687_gmc_pla&gad_source=1&gad_campaignid=23013654687&gbraid=0AAAAADxRY5-azlf8pDkD9xRN6SGRidHLv&gclid=Cj0KCQjw_rPGBhCbARIsABjq9ce6Qcdvr8cz1nSgKZtstwjGRJamnZq5DnQ9yxPaO5slBr2rDi7R8hYaAnGQEALw_wcB" target="_blank" rel="noopener">View</a>
+          </d>
+
+
+
+</section>
+
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;z-index:200">
+  <div style="max-width:680px;width:95%;background:#0f0f0f;border-radius:10px;padding:18px;border:1px solid rgba(255,255,255,0.05)">
+    <div id="modalContent"></div>
+    <div style="text-align:right;margin-top:12px"><button onclick="closeModal()" style="padding:10px 12px;border-radius:8px;border:none;background:#666;color:#fff">Close</button></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div style="max-width:var(--maxw);margin:0 auto;padding:6px 12px">© 2025 The Dripstore — <a href="#" onclick="alert('Contact: dripstore@example.com')">Contact</a> | <a href="#" onclick="alert('Instagram: @thedripstore')">Instagram</a></div>
+</footer>
+
+<script>
+// Filter by category buttons
+const cats = document.querySelectorAll('.btncat');
+const cards = document.querySelectorAll('.card');
+cats.forEach(btn=>btn.addEventListener('click', ()=>{
+  cats.forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cat = btn.dataset.cat;
+  cards.forEach(c=>{
+    if(cat==='all' || c.dataset.cat===cat) c.style.display='flex'; else c.style.display='none';
+  });
+  window.scrollTo({top:document.getElementById('products').offsetTop - 80, behavior:'smooth'});
+}));
+
+// Search
+document.getElementById('searchBtn').addEventListener('click', runSearch);
+document.getElementById('searchInput').addEventListener('keyup', function(e){ if(e.key==='Enter') runSearch(); });
+function runSearch(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if(!q){ cards.forEach(c=>c.style.display='flex'); return; }
+  cards.forEach(c=>{
+    const title = c.querySelector('h3').innerText.toLowerCase();
+    const desc = c.querySelector('.desc').innerText.toLowerCase();
+    if(title.includes(q) || desc.includes(q)) c.style.display='flex'; else c.style.display='none';
+  });
+  window.scrollTo({top:document.getElementById('products').offsetTop - 80, behavior:'smooth'});
+}
+
+// Modal view
+function viewDetails(e){
+  e.preventDefault();
+  const card = e.target.closest('.card');
+  const title = card.querySelector('h3').innerText;
+  const img = card.querySelector('img').src;
+  const price = card.querySelector('.price').innerText;
+  const desc = card.querySelector('.desc').innerText;
+  const buy = card.querySelector('.buy').href;
+  document.getElementById('modalContent').innerHTML = `
+    <h2 style="margin:0 0 6px 0">${title}</h2>
+    <img src="${img}" alt="${title}" style="width:100%;border-radius:6px;margin-top:8px">
+    <p style="color:var(--muted)">${desc}</p>
+    <div style="font-weight:800;color:var(--accent);margin-top:6px">${price}</div>
+    <div style="margin-top:12px"><a href="${buy}" target="_blank" class="buy" style="text-decoration:none">Buy on Printify</a></div>
+  `;
+  document.getElementById('modal').style.display='flex';
+}
+function closeModal(){ document.getElementById('modal').style.display='none'; }
+
+// Small UX: clicking logo scrolls up
+document.querySelector('.logo').addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+
+</body>
+</html>
